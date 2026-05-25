@@ -34,7 +34,7 @@
 #include "ui/menu.h"
 #include "ui/assets.h"
 
-GameState current_state = STATE_PLAYING;
+GameState current_state = STATE_END;
 
 /* Variáveis globais do módulo Timer*/
 

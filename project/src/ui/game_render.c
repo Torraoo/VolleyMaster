@@ -6,7 +6,7 @@
 
 extern char *video_mem;
 
-static char *back_buffer; 
+char *back_buffer; 
 static uint16_t h_res = 1024;
 static uint16_t v_res = 768;
 static uint8_t bytes_per_pixel = 3;
@@ -88,3 +88,28 @@ void video_draw_players(Player *p1, Player *p2) {
     draw_rectangle_bb(p2_x, p2_y, width, height, 0x0000FF); // 1 = Azul Escuro (Player 2)
 }
 
+void draw_image_bb(uint8_t *img_map, uint16_t x, uint16_t y, uint16_t img_width, uint16_t img_height) {
+    if (img_map == NULL) return;
+    
+    for (uint16_t i = 0; i < img_height; i++) {
+        for (uint16_t j = 0; j < img_width; j++) {
+
+            if ((x + j) >= 1024 || (y + i) >= 768) continue;
+
+            unsigned int screen_offset = ((y + i) * 1024 + (x + j)) * 3;
+            unsigned int img_offset = (i * img_width + j) * 3;
+
+            uint8_t b = img_map[img_offset + 0]; 
+            uint8_t g = img_map[img_offset + 1]; 
+            uint8_t r = img_map[img_offset + 2]; 
+
+            if (r > 240 && g > 240 && b > 240) {
+                continue; 
+            }
+
+            back_buffer[screen_offset + 0] = b; 
+            back_buffer[screen_offset + 1] = g; 
+            back_buffer[screen_offset + 2] = r; 
+        }
+    }
+}

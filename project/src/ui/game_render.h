@@ -9,12 +9,14 @@ void video_free_back_buffer();
 void video_flush();
 
 int vg_draw_pixel_bb(uint16_t x, uint16_t y, uint32_t color);
+void draw_image_bb(uint8_t *img_map, uint16_t x, uint16_t y, uint16_t img_width, uint16_t img_height);
 void draw_rectangle_bb(uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint32_t color);
 
 void video_draw_background();
 void video_draw_net();
 void video_draw_ball(Ball *b);
 void video_draw_players(Player *p1, Player *p2);
+
 
 #endif /* _GAME_RENDER_H_ */
 
