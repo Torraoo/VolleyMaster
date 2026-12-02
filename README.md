@@ -1,81 +1,66 @@
-# Template
+# Volley Master
 
+A two-player volleyball game written in C for **MINIX 3**, developed for the
+*Computer Laboratory* (LCOM) course at FEUP (2025/26).
 
+It talks directly to the hardware through the device drivers we wrote during the
+course labs: timer, keyboard, mouse, video card (VBE, 1024×768) and RTC.
 
-## Getting started
+## Gameplay
 
-Welcome to your LCOM code repository. This is where your team should deliver all the required artifacts, including code.
-Please take your time to get acquainted with GitLab and its functionalities. The way your team uses Git and GitLab to collaborate will be evaluated. 
+- Player 1 plays with the **keyboard**, Player 2 with the **mouse**.
+- Pick your characters and a field, wait for the countdown and play.
+- First to **5 points** wins. Each match lasts **60 seconds**; if the score is
+  tied when time runs out, the game goes into **sudden death**.
+- The ball bounces off the players depending on where it hits them, and the
+  player's movement and jump are transferred to the shot.
 
-## Boilerplate
+### Controls
 
-In this repository, you will find some pre-loaded files and an initial setup of your team's project board. 
-Along the semester, you will be adding files and folders to this repository.
-Make sure you expand on the issues and milestones for your project, helping your team to coordinate and meet all the deadlines. Major deadlines are already setup but you should add your own sub-issues, additional issues, and deadlines. 
+| Action | Player 1 (keyboard) | Player 2 (mouse) |
+|---|---|---|
+| Move | `A` / `D` | move the mouse left/right |
+| Jump | `W` | left button |
+| Menus | `W` `A` `S` `D` + `Enter` | cursor + left button |
+| Pause | `Esc` | — |
 
-## GitLab Setup 
+## Features
 
-### Add your files
+- Main menu, *How To Play* screen, character and field selection
+- Pause menu and winner screen with replay
+- Double-buffered rendering with XPM sprites
+- Ball physics with gravity and circle-vs-rectangle collisions (players and net)
+- Current date and time read from the RTC on the main menu
 
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## Repository layout
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.up.pt/lcom-26/template.git
-git branch -M main
-git push -uf origin main
+project/          the game
+  proj.c          entry point and interrupt loop
+  src/game/       state machine, players, ball physics
+  src/devices/    keyboard, mouse and RTC drivers
+  src/ui/         rendering, menus and assets
+  docs/           architecture notes
+lab2/ … lab5/     timer, KBC, mouse and video libraries used by the game
 ```
 
-### Integrate with your tools
+See [`project/docs/ARCHITECTURE.md`](project/docs/ARCHITECTURE.md) for how the
+game loop, input, rendering and physics work.
 
-* [Set up project integrations](https://gitlab.up.pt/lcom-26/template/-/settings/integrations)
+## Building and running
 
-### Collaborate with your team
+Inside the LCOM MINIX virtual machine, build the lab libraries first and then
+the game:
 
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+```sh
+for d in lab2 lab3 lab4 lab5; do (cd $d && make); done
+cd project && make
+lcom_run proj
+```
 
-### Test and Deploy
+## Authors
 
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-## License
-For open source projects, say how it is licensed.
-
-## Declaration of Responsible AI Use
-
-We declare that:
-
-1. We are responsible for all code and documentation in this repository, and we understand that we must be able to explain and justify any part of it on request.  
-2. We have used AI-based tools (e.g., code assistants, chatbots, or generators) only to support my learning, not to bypass the intended learning outcomes or any assessment rules.  
-3. Wherever AI tools contributed to this work, we have:  
-   - Used them within the limits set by the course policies and institutional regulations.  
-   - Reviewed, tested, and, where necessary, edited the outputs, taking full responsibility for their correctness, originality, and legality.  
-   - Ensured that no confidential, personal, or sensitive data were shared with AI tools.  
-4. We have not used AI tools to generate complete solutions that we present as entirely our own unaided work, and we have avoided plagiarism, whether from AI outputs or other sources.  
-5. If asked, we will provide details of which tools we used, for which files or parts of the project, and how we verified and adapted their outputs.
-
-Signed: `David Pinto`, `João Lage`, `Luís Torrão`, `Mafalda Pacheco`  
-Date: `24/02/2026`
-
-## Authors and acknowledgment
-
-LCOM Project for group GRUPO_2LEIC15_5.
-Group members:
-
-David Pinto (up202404233@up.pt)
-João Lage (up202406458@up.pt)
-Luís Torrão (up202406471@up.pt)
-Mafalda Pacheco (up202406162@up.pt)
+- David Pinto
+- João Lage
+- Luís Torrão
+- Mafalda Pacheco
