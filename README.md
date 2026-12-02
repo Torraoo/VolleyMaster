@@ -6,6 +6,8 @@ A two-player volleyball game written in C for **MINIX 3**, developed for the
 It talks directly to the hardware through the device drivers we wrote during the
 course labs: timer, keyboard, mouse, video card (VBE, 1024×768) and RTC.
 
+![Gameplay](project/docs/images/gameplay.jpg)
+
 ## Gameplay
 
 - Player 1 plays with the **keyboard**, Player 2 with the **mouse**.
@@ -31,6 +33,10 @@ course labs: timer, keyboard, mouse, video card (VBE, 1024×768) and RTC.
 - Double-buffered rendering with XPM sprites
 - Ball physics with gravity and circle-vs-rectangle collisions (players and net)
 - Current date and time read from the RTC on the main menu
+
+| Main menu | Character selection | Field selection |
+|:---:|:---:|:---:|
+| ![Main menu](project/docs/images/menu.jpg) | ![Character selection](project/docs/images/characters.jpg) | ![Field selection](project/docs/images/fields.jpg) |
 
 ## Repository layout
 
